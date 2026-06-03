@@ -1,189 +1,200 @@
-<div id="order-ticket" class="hidden">
-  <h3 id="customer-type-header">Order Up! 🛎️</h3>
-  <p><strong>Name it:</strong> <span id="order-name"></span></p>
-  
-  <div id="timer-bar-container" style="width: 100%; background: #ccc; height: 10px; border-radius: 5px; margin-bottom: 5px; overflow: hidden;">
-    <div id="timer-bar" style="width: 100%; background: #2ecc71; height: 100%; transition: width 1s linear, background-color 0.5s;"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biggie's Burgers</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="order-ticket" class="hidden">
+    <h3 id="customer-type-header">Order Up! 🛎️</h3>
+    <p><strong>Name it:</strong> <span id="order-name"></span></p>
+    
+    <div id="timer-bar-container" style="width: 100%; background: #ccc; height: 10px; border-radius: 5px; margin-bottom: 5px; overflow: hidden;">
+      <div id="timer-bar" style="width: 100%; background: #2ecc71; height: 100%; transition: width 1s linear, background-color 0.5s;"></div>
+    </div>
+    <p style="margin: 0 0 10px 0; font-size: 0.85em; color: #e74c3c; font-weight: bold;"><strong>Time Left:</strong> <span id="time-left"></span>s</p>
+    
+    <ul id="order-list"></ul>
+
+    <button id="ask-name-btn" class="hidden" onclick="askVIPName()" style="background: #e67e22; color: white; padding: 8px; margin-top: 10px; border-radius: 5px; width: 100%; font-weight: bold; border: 2px solid #fff; cursor: pointer;">
+      What's your name? 🧐
+    </button>
+
+    <button id="insult-mp2-btn" class="hidden" onclick="confrontMP2WithInsult()" style="background: #2980b9; color: white; padding: 8px; margin-top: 5px; border-radius: 5px; width: 100%; font-weight: bold; border: 2px solid #fff; cursor: pointer;">
+      Tell him he's AMAZING and INTELLIGENT 🗣️
+    </button>
   </div>
-  <p style="margin: 0 0 10px 0; font-size: 0.85em; color: #e74c3c; font-weight: bold;"><strong>Time Left:</strong> <span id="time-left"></span>s</p>
-  
-  <ul id="order-list"></ul>
 
-  <button id="ask-name-btn" class="hidden" onclick="askVIPName()" style="background: #e67e22; color: white; padding: 8px; margin-top: 10px; border-radius: 5px; width: 100%; font-weight: bold; border: 2px solid #fff; cursor: pointer;">
-    What's your name? 🧐
-  </button>
+  <div id="ui-container">
+    <h1 contenteditable="true">Biggie's Burgers</h1>
+    
+    <div id="score-board">
+      Cash: $<span id="score-value">0</span>
+    </div>
 
-  <button id="insult-mp2-btn" class="hidden" onclick="confrontMP2WithInsult()" style="background: #2980b9; color: white; padding: 8px; margin-top: 5px; border-radius: 5px; width: 100%; font-weight: bold; border: 2px solid #fff; cursor: pointer;">
-    Tell him he's AMAZING and INTELLIGENT 🗣️
-  </button>
+    <input type="text" id="burger-name" placeholder="Name your burger...">
+    
+    <div class="controls">
+      <button id="toggle-rotation" style="background: #34495e;">Stop Spinning 🛑</button>
+      <hr>
 
-</div> ```
+      <button onclick="startOrderGame()" style="background: #2980b9;">Get Customer Order 📝</button>
+      <button onclick="serveOrder()" style="background: #8e44ad; font-size: 1.1em; padding: 10px;">Serve to Customer 🍽️</button>
+      <button onclick="throwBurger()" style="background: #e74c3c; font-size: 1.1em; padding: 10px; border: 2px dashed yellow;">Throw Burger at Customer! ⚾🍔</button>
+      <button onclick="refuseService()" style="background: #e67e22;">Right to Refuse Service 🛑</button>
+      <button id="employee-help-btn" onclick="window.askEmployeeHelp()">Ask Employee for Help</button>
+      <button onclick="closeShop()" style="background: #c0392b;">We're Closed! (Kick 'em out) 🚪</button>
+      <button onclick="voluntaryShutdown()" style="background: #000; color: #fff; border: 2px solid #e74c3c;">File for Bankruptcy (Reset) 📉</button>
+      <hr>
+      
+      <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+        <button onclick="saveGame()" style="background: #f39c12; margin: 0; flex-grow: 1;">Save Diner 💾</button>
+        <button onclick="loadGame()" style="background: #d35400; margin: 0; flex-grow: 1;">Load Diner 📂</button>
+      </div>
+      <hr>
 
-Once you tuck it safely inside those `<div>` borders, it will snap right to the bottom of Simone's ingredient list where it belongs. Enjoy chucking those high-velocity burgers at your new rival!
+      <button onclick="buyMysteryIngredient()" style="background: #ff007f; color: white; border: 2px dashed #fff; font-size: 1.1em; padding: 10px; margin-bottom: 10px;">Unlock Mystery Ingredient 🎁 ($20)</button>
 
-<div id="ui-container">
-  <h1 contenteditable="true">Biggie's Burgers</h1>
-  
-  <div id="score-board">
-    Cash: $<span id="score-value">0</span>
+      <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+        <button onclick="addIngredient('bun')" style="flex-grow: 1; margin: 0;">Add Bun</button>
+        <input type="color" id="bun-color" value="#f5deb3" style="width: 40px; height: 38px; border: none; padding: 0; cursor: pointer; border-radius: 5px;">
+      </div>
+      
+      <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+        <button onclick="addIngredient('patty')" style="flex-grow: 1; margin: 0;">Add Patty</button>
+        <input type="color" id="patty-color" value="#4a2e00" style="width: 40px; height: 38px; border: none; padding: 0; cursor: pointer; border-radius: 5px;">
+      </div>
+
+      <button onclick="addIngredient('cheese', 0xffd700)">Add Cheese</button>
+      <button onclick="addIngredient('tomato', 0xe74c3c)">Add Tomato</button>
+      <button onclick="addIngredient('lettuce', 0x2ecc71)">Add Lettuce</button>
+      <button onclick="addIngredient('onion', 0xecf0f1)">Add Onion Ring</button>
+      <button onclick="addIngredient('pickle', 0x27ae60)">Add Pickles</button>
+      
+      <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+        <button onclick="addSauce('ketchup')" style="background: #c0392b; margin: 0; flex-grow: 1; padding: 5px;">Ketchup 🍅</button>
+        <button onclick="addSauce('mustard')" style="background: #f1c40f; color: #333; margin: 0; flex-grow: 1; padding: 5px;">Mustard 🌭</button>
+        <button onclick="addSauce('mayo')" style="background: #fdf5e6; color: #333; margin: 0; flex-grow: 1; padding: 5px;">Mayo 🥚</button>
+      </div>
+    
+      <hr>
+      <h4 style="margin: 5px 0; color: #333;">Sides & Drinks 🍟🥤</h4>
+      <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+        <button onclick="addFry('small')" style="background: #f1c40f; color: #333; flex: 1;">Sm Fries</button>
+        <button onclick="addFry('medium')" style="background: #f39c12; color: #fff; flex: 1;">Md Fries</button>
+        <button onclick="addFry('large')" style="background: #e67e22; color: #fff; flex: 1;">Lg Fries</button>
+      </div>
+      <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+        <select id="drink-flavor" style="flex-grow: 1; padding: 5px;">
+          <optgroup label="Unlimited Izzes">
+            <option value="izze_orange">🧡🥤 Orange Izze</option>
+            <option value="izze_strawberry">❤️🥤 Strawberry Izze</option>
+            <option value="izze_lime_shake">💚🍒🍦 Lime Izze Shake</option>
+            <option value="izze_mango_float">💛🍺🍦 Mango Izze Float</option>
+            <option value="izze_pineapple">💛🥤 Pineapple Izze</option>
+            <option value="izze_apple">💚🥤 Green Apple Izze</option>
+            <option value="izze_raspberry">💙🥤 Blue Raspberry Izze</option>
+            <option value="izze_blackberry">💜🥤 Blackberry Izze</option>
+            <option value="izze_grapefruit">🩷🥤 Grapefruit Izze</option>
+            <option value="izze_black_cherry">🖤🥤 Black Cherry Izze</option>
+            <option value="izze_lychee">🤍🥤 Lychee Izze</option>
+            <option value="izze_grape_float">💜🍇🍦 Grape Izze Float</option>
+            <option value="izze_peach_shake">🩷🍑🍦 Peach Izze Shake</option>
+          </optgroup>
+          <optgroup label="Premium Sodas (Inventory)">
+            <option value="soda_coke" id="opt_soda_coke">🟤🥤 Coke (0)</option>
+            <option value="soda_sprite" id="opt_soda_sprite">🟢🥤 Sprite (0)</option>
+            <option value="soda_drp_shake" id="opt_soda_drp_shake">🔴🍒🍦 Dr. P Shake (0)</option>
+          </optgroup>
+        </select>
+        <button onclick="addDrink()" style="background: #3498db; width: auto; padding: 0 10px;">Drop</button>
+      </div>
+      <button onclick="useVendingMachine()" style="background: #9b59b6; border: 2px dashed #fff; font-size: 1em; padding: 8px; width: 100%; margin-bottom: 5px;">🎰 Vending Machine ($15)</button>
+      
+      <hr>
+      
+      <button id="open-doodle" style="background: #16a085;">Doodle Ingredient 🎨</button>
+      <label for="image-upload" class="custom-file-upload">Upload Image Ingredient</label>
+      <input type="file" id="image-upload" accept="image/*">
+
+      <hr>
+
+      <label for="bg-upload" class="custom-file-upload bg-upload-btn">Upload Background</label>
+      <input type="file" id="bg-upload" accept="image/*">
+      
+      <label for="floor-upload" class="custom-file-upload bg-upload-btn">Upload Floor Image</label>
+      <input type="file" id="floor-upload" accept="image/*">
+      
+      <div class="slider-container">
+        <label for="bg-quality">Crunch-o-Meter (Pixelation):</label>
+        <input type="range" id="bg-quality" min="1" max="25" value="1">
+      </div>
+
+      <div class="slider-container">
+        <label for="lighting-theme">Lighting Vibe:</label>
+        <select id="lighting-theme" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc;">
+          <option value="day">☀️ Bright Daytime</option>
+          <option value="diner">🍔 Late Night Diner</option>
+          <option value="neon">🕹️ Neon Arcade</option>
+        </select>
+      </div>
+      
+      <hr>
+
+      <label for="sticker-bg-upload" class="custom-file-upload sticker-btn">Sticker ➔ Background</label>
+      <input type="file" id="sticker-bg-upload" accept="image/*">
+
+      <label for="sticker-burger-upload" class="custom-file-upload sticker-btn">Sticker ➔ Burger</label>
+      <input type="file" id="sticker-burger-upload" accept="image/*">
+
+      <div id="bg-sticker-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden;"></div>
+
+      <div id="sticker-status" style="display: none; color: #e74c3c; font-weight: bold; text-align: center; margin-bottom: 10px;">
+        Tap anywhere to place sticker!<br>
+        <button onclick="cancelSticker()" style="background: #ccc; color: #333; margin-top: 5px;">Cancel Sticker</button>
+      </div>
+   
+      <button id="clear-bg-btn" onclick="clearBackgroundStickers()">Clear Decorations &#129529;</button>
+
+      <div id="game-message-toast" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); color: white; background: rgba(0,0,0,0.7); padding: 8px 15px; border-radius: 20px; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 9999999;"></div>   
+
+      <hr>
+      
+      <button onclick="undoIngredient()" style="background: #7f8c8d;">Undo Last Action 🔙</button>
+      <button onclick="eatBurger()" style="background: #27ae60;">Eat Whole Burger! 😋</button>
+      <button onclick="throwAway()" style="background: #95a5a6;">Throw in Trash 🗑️</button>
+      <button onclick="setOnFire()" style="background: #e74c3c; color: white; font-weight: bold; border: 2px dashed yellow;">Set Burger on Fire 🔥</button>
+      <button onclick="playerExtinguishFire()" style="background: #3498db; color: white; font-weight: bold; border: 2px dashed #87ceeb;">Extinguish Fire 🧯</button>
+      <button id="zero-gravity-btn" onclick="toggleZeroGravity()" style="background: #9b59b6;">Zero Gravity 🌌</button>
+      <button onclick="saveGallery()" style="background: #34495e;">Save to Gallery 📸</button>
+    </div>
   </div>
 
-  <input type="text" id="burger-name" placeholder="Name your burger...">
-  
-  <div class="controls">
-    <button id="toggle-rotation" style="background: #34495e;">Stop Spinning 🛑</button>
-    <hr>
+  <div id="scene-container"></div>
+  <canvas id="bg-pixel-canvas" style="display: none;"></canvas>
 
-    <button onclick="startOrderGame()" style="background: #2980b9;">Get Customer Order 📝</button>
-    <button onclick="serveOrder()" style="background: #8e44ad; font-size: 1.1em; padding: 10px;">Serve to Customer 🍽️</button>
-    <button onclick="throwBurger()" style="background: #e74c3c; font-size: 1.1em; padding: 10px; border: 2px dashed yellow;">Throw Burger at Customer! ⚾🍔</button>
-    <button onclick="refuseService()" style="background: #e67e22;">Right to Refuse Service 🛑</button>
-    <button id="employee-help-btn" onclick="window.askEmployeeHelp()">Ask Employee for Help</button>
-    <button onclick="closeShop()" style="background: #c0392b;">We're Closed! (Kick 'em out) 🚪</button>
-    <button onclick="voluntaryShutdown()" style="background: #000; color: #fff; border: 2px solid #e74c3c;">File for Bankruptcy (Reset) 📉</button>
-    <hr>
-    
-    <div style="display: flex; gap: 5px; margin-bottom: 8px;">
-      <button onclick="saveGame()" style="background: #f39c12; margin: 0; flex-grow: 1;">Save Diner 💾</button>
-      <button onclick="loadGame()" style="background: #d35400; margin: 0; flex-grow: 1;">Load Diner 📂</button>
+  <div id="doodle-modal" class="hidden">
+    <h3>Draw your custom ingredient!</h3>
+    <canvas id="doodle-canvas" width="256" height="256"></canvas>
+    <div class="doodle-controls">
+      <div style="margin-bottom: 15px; margin-top: 10px;">
+        <input type="color" id="brush-color" value="#e74c3c" title="Pick a color!" style="width: 50px; height: 30px; padding: 0;">
+        <select id="brush-type" style="padding: 5px;">
+          <option value="solid">Solid Squirt</option>
+          <option value="airbrush">Airbrush Spray</option>
+        </select>
+      </div>
+      <button id="confirm-doodle">Add to Burger</button>
+      <button id="close-doodle" style="background: #95a5a6;">Cancel</button>
     </div>
-    <hr>
-
-    <button onclick="buyMysteryIngredient()" style="background: #ff007f; color: white; border: 2px dashed #fff; font-size: 1.1em; padding: 10px; margin-bottom: 10px;">Unlock Mystery Ingredient 🎁 ($20)</button>
-
-    <div style="display: flex; gap: 5px; margin-bottom: 8px;">
-      <button onclick="addIngredient('bun')" style="flex-grow: 1; margin: 0;">Add Bun</button>
-      <input type="color" id="bun-color" value="#f5deb3" style="width: 40px; height: 38px; border: none; padding: 0; cursor: pointer; border-radius: 5px;">
-    </div>
-    
-    <div style="display: flex; gap: 5px; margin-bottom: 8px;">
-      <button onclick="addIngredient('patty')" style="flex-grow: 1; margin: 0;">Add Patty</button>
-      <input type="color" id="patty-color" value="#4a2e00" style="width: 40px; height: 38px; border: none; padding: 0; cursor: pointer; border-radius: 5px;">
-    </div>
-
-    <button onclick="addIngredient('cheese', 0xffd700)">Add Cheese</button>
-    <button onclick="addIngredient('tomato', 0xe74c3c)">Add Tomato</button>
-    <button onclick="addIngredient('lettuce', 0x2ecc71)">Add Lettuce</button>
-    <button onclick="addIngredient('onion', 0xecf0f1)">Add Onion Ring</button>
-    <button onclick="addIngredient('pickle', 0x27ae60)">Add Pickles</button>
-    
-    <div style="display: flex; gap: 5px; margin-bottom: 8px;">
-      <button onclick="addSauce('ketchup')" style="background: #c0392b; margin: 0; flex-grow: 1; padding: 5px;">Ketchup 🍅</button>
-      <button onclick="addSauce('mustard')" style="background: #f1c40f; color: #333; margin: 0; flex-grow: 1; padding: 5px;">Mustard 🌭</button>
-      <button onclick="addSauce('mayo')" style="background: #fdf5e6; color: #333; margin: 0; flex-grow: 1; padding: 5px;">Mayo 🥚</button>
-    </div>
-  
-    <hr>
-<h4 style="margin: 5px 0; color: #333;">Sides & Drinks 🍟🥤</h4>
-<div style="display: flex; gap: 5px; margin-bottom: 8px;">
-  <button onclick="addFry('small')" style="background: #f1c40f; color: #333; flex: 1;">Sm Fries</button>
-  <button onclick="addFry('medium')" style="background: #f39c12; color: #fff; flex: 1;">Md Fries</button>
-  <button onclick="addFry('large')" style="background: #e67e22; color: #fff; flex: 1;">Lg Fries</button>
-</div>
-<div style="display: flex; gap: 5px; margin-bottom: 8px;">
-  <select id="drink-flavor" style="flex-grow: 1; padding: 5px;">
-    <optgroup label="Unlimited Izzes">
-      <option value="izze_orange">🧡🥤 Orange Izze</option>
-      <option value="izze_strawberry">❤️🥤 Strawberry Izze</option>
-      <option value="izze_lime_shake">💚🍒🍦 Lime Izze Shake</option>
-      <option value="izze_mango_float">💛🍺🍦 Mango Izze Float</option>
-      <option value="izze_pineapple">💛🥤 Pineapple Izze</option>
-      <option value="izze_apple">💚🥤 Green Apple Izze</option>
-      <option value="izze_raspberry">💙🥤 Blue Raspberry Izze</option>
-      <option value="izze_blackberry">💜🥤 Blackberry Izze</option>
-      <option value="izze_grapefruit">🩷🥤 Grapefruit Izze</option>
-      <option value="izze_black_cherry">🖤🥤 Black Cherry Izze</option>
-      <option value="izze_lychee">🤍🥤 Lychee Izze</option>
-      <option value="izze_grape_float">💜🍇🍦 Grape Izze Float</option>
-      <option value="izze_peach_shake">🩷🍑🍦 Peach Izze Shake</option>
-    </optgroup>
-    <optgroup label="Premium Sodas (Inventory)">
-      <option value="soda_coke" id="opt_soda_coke">🟤🥤 Coke (0)</option>
-      <option value="soda_sprite" id="opt_soda_sprite">🟢🥤 Sprite (0)</option>
-      <option value="soda_drp_shake" id="opt_soda_drp_shake">🔴🍒🍦 Dr. P Shake (0)</option>
-    </optgroup>
-  </select>
-  <button onclick="addDrink()" style="background: #3498db; width: auto; padding: 0 10px;">Drop</button>
-</div>
-<button onclick="useVendingMachine()" style="background: #9b59b6; border: 2px dashed #fff; font-size: 1em; padding: 8px; width: 100%; margin-bottom: 5px;">🎰 Vending Machine ($15)</button>
-    
-    <hr>
-    
-    <button id="open-doodle" style="background: #16a085;">Doodle Ingredient 🎨</button>
-    <label for="image-upload" class="custom-file-upload">Upload Image Ingredient</label>
-    <input type="file" id="image-upload" accept="image/*">
-
-    <hr>
-
-    <label for="bg-upload" class="custom-file-upload bg-upload-btn">Upload Background</label>
-    <input type="file" id="bg-upload" accept="image/*">
-    
-    <label for="floor-upload" class="custom-file-upload bg-upload-btn">Upload Floor Image</label>
-    <input type="file" id="floor-upload" accept="image/*">
-    
-    <div class="slider-container">
-      <label for="bg-quality">Crunch-o-Meter (Pixelation):</label>
-      <input type="range" id="bg-quality" min="1" max="25" value="1">
-    </div>
-
-    <div class="slider-container">
-      <label for="lighting-theme">Lighting Vibe:</label>
-      <select id="lighting-theme" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc;">
-        <option value="day">☀️ Bright Daytime</option>
-        <option value="diner">🍔 Late Night Diner</option>
-        <option value="neon">🕹️ Neon Arcade</option>
-      </select>
-    </div>
-    
-    <hr>
-
-    <label for="sticker-bg-upload" class="custom-file-upload sticker-btn">Sticker ➔ Background</label>
-    <input type="file" id="sticker-bg-upload" accept="image/*">
-
-    <label for="sticker-burger-upload" class="custom-file-upload sticker-btn">Sticker ➔ Burger</label>
-    <input type="file" id="sticker-burger-upload" accept="image/*">
-
-    <div id="bg-sticker-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden;"></div>
-
-    <div id="sticker-status" style="display: none; color: #e74c3c; font-weight: bold; text-align: center; margin-bottom: 10px;">
-      Tap anywhere to place sticker!<br>
-      <button onclick="cancelSticker()" style="background: #ccc; color: #333; margin-top: 5px;">Cancel Sticker</button>
-    </div>
- 
-<button id="clear-bg-btn" onclick="clearBackgroundStickers()">Clear Decorations &#129529;</button>
-
-<div id="game-message-toast" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); color: white; background: rgba(0,0,0,0.7); padding: 8px 15px; border-radius: 20px; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 9999999;"></div>   
-
-    <hr>
-    
-    <button onclick="undoIngredient()" style="background: #7f8c8d;">Undo Last Action 🔙</button>
-    <button onclick="eatBurger()" style="background: #27ae60;">Eat Whole Burger! 😋</button>
-    <button onclick="throwAway()" style="background: #95a5a6;">Throw in Trash 🗑️</button>
-    <button onclick="setOnFire()" style="background: #e74c3c; color: white; font-weight: bold; border: 2px dashed yellow;">Set Burger on Fire 🔥</button>
-    <button onclick="playerExtinguishFire()" style="background: #3498db; color: white; font-weight: bold; border: 2px dashed #87ceeb;">Extinguish Fire 🧯</button>
-    <button id="zero-gravity-btn" onclick="toggleZeroGravity()" style="background: #9b59b6;">Zero Gravity 🌌</button>
-    <button onclick="saveGallery()" style="background: #34495e;">Save to Gallery 📸</button>
   </div>
-</div>
 
-<div id="scene-container"></div>
-<canvas id="bg-pixel-canvas" style="display: none;"></canvas>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script> 
 
-<div id="doodle-modal" class="hidden">
-  <h3>Draw your custom ingredient!</h3>
-  <canvas id="doodle-canvas" width="256" height="256"></canvas>
-  <div class="doodle-controls">
-    <div style="margin-bottom: 15px; margin-top: 10px;">
-      <input type="color" id="brush-color" value="#e74c3c" title="Pick a color!" style="width: 50px; height: 30px; padding: 0;">
-      <select id="brush-type" style="padding: 5px;">
-        <option value="solid">Solid Squirt</option>
-        <option value="airbrush">Airbrush Spray</option>
-      </select>
-    </div>
-    <button id="confirm-doodle">Add to Burger</button>
-    <button id="close-doodle" style="background: #95a5a6;">Cancel</button>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</body>
+</html>
